@@ -71,6 +71,15 @@ const STYLE = `
   ha-icon { display: inline-flex; pointer-events: none; }
   button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   button:disabled { cursor: default; }
+  .entity-link {
+    cursor: pointer;
+    transition: background .2s, border-color .2s, box-shadow .2s, transform .08s;
+  }
+  .entity-link:hover:not(:disabled) { background: var(--bsv-fill-strong); }
+  .entity-link:active:not(:disabled) { transform: scale(.98); }
+  .entity-link:focus-visible { outline: 2px solid color-mix(in srgb, var(--bsv-accent) 70%, transparent); outline-offset: 2px; }
+  .entity-link:disabled { cursor: default; }
+  .metric:disabled, .cell-tile:disabled, .life:disabled, .gauge-wrap:disabled, .status:disabled { opacity: 1; }
   .tone-green { --tone: var(--bsv-green); }
   .tone-cyan { --tone: var(--bsv-cyan); }
   .tone-blue { --tone: var(--bsv-blue); }
@@ -162,6 +171,10 @@ const STYLE = `
     background: color-mix(in srgb, var(--tone) 13%, transparent);
     border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
   }
+  .status.entity-link:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--tone) 20%, transparent);
+    border-color: color-mix(in srgb, var(--tone) 38%, transparent);
+  }
   .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tone); flex: none; }
   .status.producing .status-dot,
   .status.self_cleaning .status-dot { animation: bsv-blink 1.6s ease-in-out infinite; }
@@ -214,9 +227,16 @@ const STYLE = `
     font-size: 11px;
     font-weight: 600;
     line-height: 1.2;
+    border: 0;
     background: color-mix(in srgb, var(--tone) 12%, transparent);
     color: color-mix(in oklab, var(--tone) 74%, var(--bsv-text));
   }
+  button.chip:hover:not(:disabled) { background: color-mix(in srgb, var(--tone) 21%, transparent); }
+  .alert button.chip:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--bsv-card) 40%, color-mix(in srgb, var(--tone) 22%, transparent));
+  }
+  button.chip:active:not(:disabled) { transform: scale(.97); }
+  button.chip:focus-visible { outline: 2px solid color-mix(in srgb, var(--bsv-accent) 70%, transparent); outline-offset: 2px; }
   .chip ha-icon { --mdc-icon-size: 14px; }
   .spin ha-icon { animation: bsv-spin 2.2s linear infinite; }
 
@@ -228,7 +248,18 @@ const STYLE = `
     gap: 14px;
     margin-top: 16px;
   }
-  .gauge-wrap { position: relative; width: 136px; height: 136px; margin: 0 auto; }
+  .gauge-wrap {
+    position: relative;
+    display: block;
+    width: 136px;
+    height: 136px;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+  }
+  .gauge-wrap.entity-link:hover:not(:disabled) { background: color-mix(in srgb, var(--bsv-text) 4%, transparent); }
   .gauge { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
   .gauge-track { fill: none; stroke: var(--bsv-fill-strong); stroke-width: 10; }
   .gauge-arc {
@@ -274,7 +305,16 @@ const STYLE = `
   }
 
   .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .metric { min-width: 0; padding: 9px 9px 10px; border-radius: 15px; background: var(--bsv-fill); }
+  .metric {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 9px 9px 10px;
+    border: 0;
+    border-radius: 15px;
+    text-align: left;
+    background: var(--bsv-fill);
+  }
   .metric-top {
     display: flex;
     align-items: center;
@@ -288,10 +328,10 @@ const STYLE = `
   }
   .metric-top ha-icon { flex: none; --mdc-icon-size: 13px; }
   .metric-top span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .metric-value { margin-top: 3px; font-size: 21px; font-weight: 700; line-height: 1.15; letter-spacing: -0.3px; white-space: nowrap; }
+  .metric-value { display: block; margin-top: 3px; font-size: 21px; font-weight: 700; line-height: 1.15; letter-spacing: -0.3px; white-space: nowrap; }
   .metric-value .unit { margin-left: 3px; font-size: 11.5px; font-weight: 600; letter-spacing: 0; color: var(--bsv-muted); }
   .metric-value.na { color: var(--bsv-muted); font-weight: 600; }
-  .metric-sub { margin-top: 1px; font-size: 10.5px; color: var(--bsv-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .metric-sub { display: block; margin-top: 1px; font-size: 10.5px; color: var(--bsv-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* Sections -------------------------------------------------------------- */
   .section { margin-top: 16px; }
@@ -479,8 +519,18 @@ const STYLE = `
 
   /* Cell ------------------------------------------------------------------ */
   .cell-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .cell-tile { min-width: 0; padding: 10px 11px; border-radius: 15px; background: var(--bsv-fill); }
+  .cell-tile {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 11px;
+    border: 0;
+    border-radius: 15px;
+    text-align: left;
+    background: var(--bsv-fill);
+  }
   .cell-label {
+    display: block;
     font-size: 10.5px;
     font-weight: 600;
     letter-spacing: .03em;
@@ -489,18 +539,28 @@ const STYLE = `
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .cell-value { margin-top: 3px; font-size: 19px; font-weight: 700; line-height: 1.15; letter-spacing: -0.3px; white-space: nowrap; }
+  .cell-value { display: block; margin-top: 3px; font-size: 19px; font-weight: 700; line-height: 1.15; letter-spacing: -0.3px; white-space: nowrap; }
   .cell-value .unit { margin-left: 2px; font-size: 11.5px; font-weight: 600; letter-spacing: 0; color: var(--bsv-muted); }
   .cell-value.na { color: var(--bsv-muted); font-weight: 600; }
 
-  .life { margin-top: 10px; padding: 11px 12px 12px; border-radius: 15px; background: var(--bsv-fill); }
+  .life {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px 12px 12px;
+    border: 0;
+    border-radius: 15px;
+    text-align: left;
+    background: var(--bsv-fill);
+  }
   .life-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
   .life-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; }
   .life-label ha-icon { --mdc-icon-size: 17px; color: var(--bsv-muted); }
   .life-value { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .life-value.na { color: var(--bsv-muted); font-weight: 600; }
-  .life-track { height: 7px; border-radius: 999px; background: var(--bsv-fill-strong); overflow: hidden; }
+  .life-track { display: block; height: 7px; border-radius: 999px; background: var(--bsv-fill-strong); overflow: hidden; }
   .life-fill {
+    display: block;
     height: 100%;
     border-radius: 999px;
     background: var(--tone);
@@ -865,7 +925,7 @@ class BsvTouchEvoCard extends HTMLElement {
     return `<div class="card">
       ${this._headerHTML(ids)}
       ${this._errorHTML()}
-      ${showAlerts ? this._alertsHTML(summary) : ""}
+      ${showAlerts ? this._alertsHTML(summary, ids) : ""}
       ${this._heroHTML(ids)}
       ${this._controlsHTML(ids)}
       ${showCell ? this._cellHTML(ids) : ""}
@@ -903,9 +963,9 @@ class BsvTouchEvoCard extends HTMLElement {
           ${subtitle ? `<div class="subtitle">${esc(subtitle)}</div>` : ""}
         </div>
       </div>
-      <div class="status tone-${status.tone} ${status.status}">
+      <button type="button" class="status tone-${status.tone} ${status.status} entity-link" ${this._moreInfoAttrs(ids.estado)}>
         <span class="status-dot"></span><span>${esc(this._l(status.labelKey))}</span>
-      </div>
+      </button>
     </header>`;
   }
 
@@ -922,20 +982,20 @@ class BsvTouchEvoCard extends HTMLElement {
     </div>`;
   }
 
-  _alertsHTML(summary) {
+  _alertsHTML(summary, ids) {
     const blocks = [];
     if (summary.errorActive) {
-      blocks.push(this._alertBlock("red", "mdi:alert-circle-outline", this._l("alert_error_title"), summary.errors, this._l("alert_error_generic")));
+      blocks.push(this._alertBlock("red", "mdi:alert-circle-outline", this._l("alert_error_title"), summary.errors, this._l("alert_error_generic"), ids));
     }
     if (summary.warningActive) {
-      blocks.push(this._alertBlock("amber", "mdi:alert-outline", this._l("alert_warning_title"), summary.warnings, this._l("alert_warning_generic")));
+      blocks.push(this._alertBlock("amber", "mdi:alert-outline", this._l("alert_warning_title"), summary.warnings, this._l("alert_warning_generic"), ids));
     }
     return blocks.join("");
   }
 
-  _alertBlock(tone, icon, title, defs, generic) {
+  _alertBlock(tone, icon, title, defs, generic, ids) {
     const content = defs.length
-      ? `<div class="chips">${defs.map((def) => `<span class="chip tone-${tone}"><ha-icon icon="${def.icon}"></ha-icon>${esc(this._l(def.labelKey))}</span>`).join("")}</div>`
+      ? `<div class="chips">${defs.map((def) => `<button type="button" class="chip tone-${tone}" ${this._moreInfoAttrs(ids[def.key])}><ha-icon icon="${def.icon}"></ha-icon>${esc(this._l(def.labelKey))}</button>`).join("")}</div>`
       : `<div class="alert-text">${esc(generic)}</div>`;
     return `<div class="alert tone-${tone}" role="alert">
       <div class="alert-head"><ha-icon icon="${icon}"></ha-icon><span>${esc(title)}</span></div>
@@ -951,9 +1011,9 @@ class BsvTouchEvoCard extends HTMLElement {
     const targetPct = target === null ? null : clamp(target, 0, 100);
     const pin = targetPct === null
       ? ""
-      : `<div class="gauge-pin" style="transform: rotate(${(targetPct * 3.6).toFixed(2)}deg)"><span></span></div>`;
+      : `<span class="gauge-pin" style="transform: rotate(${(targetPct * 3.6).toFixed(2)}deg)"><span></span></span>`;
     const valueText = prod === null ? "—" : `${this._fmt(pct, 0)} %`;
-    const gauge = `<div class="gauge-wrap" role="img" aria-label="${esc(`${this._l("production_short")}: ${valueText}`)}">
+    const gauge = `<button type="button" class="gauge-wrap entity-link" ${this._moreInfoAttrs(ids.produccion_actual)} aria-label="${esc(`${this._l("production_short")}: ${valueText}`)}">
       <svg class="gauge" viewBox="0 0 132 132" aria-hidden="true">
         <defs>
           <linearGradient id="bsvGauge" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -966,11 +1026,11 @@ class BsvTouchEvoCard extends HTMLElement {
         <circle class="gauge-arc" cx="66" cy="66" r="${GAUGE_RADIUS}" stroke-dasharray="${GAUGE_CIRCUMFERENCE.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"></circle>
       </svg>
       ${pin}
-      <div class="gauge-center">
-        ${prod === null ? `<div class="gauge-value na">—</div>` : `<div class="gauge-value">${esc(this._fmt(pct, 0))}<span class="pct">%</span></div>`}
-        <div class="gauge-label">${esc(this._l("production_short"))}</div>
-      </div>
-    </div>`;
+      <span class="gauge-center">
+        ${prod === null ? `<span class="gauge-value na">—</span>` : `<span class="gauge-value">${esc(this._fmt(pct, 0))}<span class="pct">%</span></span>`}
+        <span class="gauge-label">${esc(this._l("production_short"))}</span>
+      </span>
+    </button>`;
     const metrics = WATER_METRICS.map((def) => this._metricHTML(def, ids)).join("");
     return `<section class="hero" aria-label="${esc(this._l("production_short"))}">
       ${gauge}
@@ -986,8 +1046,8 @@ class BsvTouchEvoCard extends HTMLElement {
     if (unit && normalizeText(unit) === normalizeText(label)) unit = "";
 
     const valueHtml = value === null
-      ? `<div class="metric-value na">—</div>`
-      : `<div class="metric-value">${esc(this._fmt(value, def.digits))}${unit ? `<span class="unit">${esc(unit)}</span>` : ""}</div>`;
+      ? `<span class="metric-value na">—</span>`
+      : `<span class="metric-value">${esc(this._fmt(value, def.digits))}${unit ? `<span class="unit">${esc(unit)}</span>` : ""}</span>`;
 
     let sub = "";
     if (def.targetKey) {
@@ -998,15 +1058,15 @@ class BsvTouchEvoCard extends HTMLElement {
         const digits = step !== undefined ? precisionFromStep(step) : def.digits;
         const targetUnit = targetSt?.attributes?.unit_of_measurement ?? (def.key === "orp" ? "mV" : "");
         const suffix = targetUnit ? ` ${targetUnit}` : "";
-        sub = `<div class="metric-sub">${esc(this._l("target_value", { value: `${this._fmt(target, digits)}${suffix}` }))}</div>`;
+        sub = `<span class="metric-sub">${esc(this._l("target_value", { value: `${this._fmt(target, digits)}${suffix}` }))}</span>`;
       }
     }
 
-    return `<div class="metric">
-      <div class="metric-top"><ha-icon icon="${def.icon}"></ha-icon><span>${esc(label)}</span></div>
+    return `<button type="button" class="metric entity-link" ${this._moreInfoAttrs(ids[def.key])}>
+      <span class="metric-top"><ha-icon icon="${def.icon}"></ha-icon><span>${esc(label)}</span></span>
       ${valueHtml}
       ${sub}
-    </div>`;
+    </button>`;
   }
 
   _controlsHTML(ids) {
@@ -1113,34 +1173,34 @@ class BsvTouchEvoCard extends HTMLElement {
       let unit = st?.attributes?.unit_of_measurement ?? def.fallbackUnit ?? "";
       if (unit && normalizeText(unit) === normalizeText(label)) unit = "";
       const valueHtml = value === null
-        ? `<div class="cell-value na">—</div>`
-        : `<div class="cell-value">${esc(this._fmt(value, def.digits))}${unit ? `<span class="unit">${esc(unit)}</span>` : ""}</div>`;
-      return `<div class="cell-tile">
-        <div class="cell-label">${esc(label)}</div>
+        ? `<span class="cell-value na">—</span>`
+        : `<span class="cell-value">${esc(this._fmt(value, def.digits))}${unit ? `<span class="unit">${esc(unit)}</span>` : ""}</span>`;
+      return `<button type="button" class="cell-tile entity-link" ${this._moreInfoAttrs(ids[def.key])}>
+        <span class="cell-label">${esc(label)}</span>
         ${valueHtml}
-      </div>`;
+      </button>`;
     }).join("");
 
     const life = this._num(this._state(ids.vida_util));
     const lifePct = life === null ? 0 : clamp(life, 0, 100);
     const lifeTone = life === null ? "grey" : life >= 50 ? "green" : life >= 20 ? "amber" : "red";
     const lifeValue = life === null ? "—" : `${this._fmt(life, 0)} %`;
-    const lifeHtml = `<div class="life">
-      <div class="life-head">
+    const lifeHtml = `<button type="button" class="life entity-link" ${this._moreInfoAttrs(ids.vida_util)}>
+      <span class="life-head">
         <span class="life-label"><ha-icon icon="mdi:battery-clock-outline"></ha-icon>${esc(this._l("cell_life"))}</span>
         <span class="life-value ${life === null ? "na" : ""}">${esc(lifeValue)}</span>
-      </div>
-      <div class="life-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${life === null ? 0 : Math.round(lifePct)}" aria-label="${esc(this._l("cell_life"))}">
-        <div class="life-fill tone-${lifeTone}" style="width:${lifePct.toFixed(2)}%"></div>
-      </div>
-    </div>`;
+      </span>
+      <span class="life-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${life === null ? 0 : Math.round(lifePct)}" aria-label="${esc(this._l("cell_life"))}">
+        <span class="life-fill tone-${lifeTone}" style="width:${lifePct.toFixed(2)}%"></span>
+      </span>
+    </button>`;
 
     const chips = [];
     if (isOn(this._state(ids.limpieza_activa))) {
-      chips.push(`<span class="chip tone-cyan spin"><ha-icon icon="mdi:autorenew"></ha-icon>${esc(this._l("cleaning_active"))}</span>`);
+      chips.push(`<button type="button" class="chip tone-cyan spin" ${this._moreInfoAttrs(ids.limpieza_activa)}><ha-icon icon="mdi:autorenew"></ha-icon>${esc(this._l("cleaning_active"))}</button>`);
     }
     if (isOn(this._state(ids.polaridad_invertida))) {
-      chips.push(`<span class="chip tone-violet"><ha-icon icon="mdi:swap-horizontal"></ha-icon>${esc(this._l("polarity_inverted"))}</span>`);
+      chips.push(`<button type="button" class="chip tone-violet" ${this._moreInfoAttrs(ids.polaridad_invertida)}><ha-icon icon="mdi:swap-horizontal"></ha-icon>${esc(this._l("polarity_inverted"))}</button>`);
     }
 
     return `<section class="section">
@@ -1155,6 +1215,21 @@ class BsvTouchEvoCard extends HTMLElement {
   // Interactions
   // ---------------------------------------------------------------------------
 
+  /** Attributes that turn an element into a Home Assistant "more info" trigger when its entity exists. */
+  _moreInfoAttrs(entityId) {
+    if (!this._state(entityId)) return "disabled";
+    return `data-action="more-info" data-entity="${esc(entityId)}" title="${esc(this._l("open_history"))}"`;
+  }
+
+  _openMoreInfo(entityId) {
+    if (!entityId) return;
+    this.dispatchEvent(new CustomEvent("hass-more-info", {
+      detail: { entityId },
+      bubbles: true,
+      composed: true,
+    }));
+  }
+
   _handleClick(e) {
     const target = e.target instanceof Element ? e.target.closest("[data-action]") : null;
     if (!target || target.disabled) return;
@@ -1166,6 +1241,8 @@ class BsvTouchEvoCard extends HTMLElement {
       this._selectMode(target.dataset.option);
     } else if (action === "toggle") {
       this._toggle(target.dataset.key);
+    } else if (action === "more-info") {
+      this._openMoreInfo(target.dataset.entity);
     }
   }
 

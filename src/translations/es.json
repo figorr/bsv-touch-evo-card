@@ -50,6 +50,7 @@
   "alarm_celula_defectuosa": "Célula defectuosa",
   "action_failed": "No se pudo aplicar el cambio: {error}",
   "dismiss": "Cerrar",
+  "open_history": "Abrir historial",
   "no_entities": "No se han encontrado las entidades del clorador. Revisa la configuración de la tarjeta.",
   "editor_general": "General",
   "editor_title": "Título",

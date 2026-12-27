@@ -20,6 +20,7 @@ Tarjeta personalizada de Home Assistant para **controlar y monitorizar el clorad
 - **Cabecera** con título, subtítulo traducido y estado del clorador en una píldora de color: Produciendo, Autolimpieza, Protección, Standby, En reposo, Apagado o Sin datos.
 - **Producción actual** con indicador circular animado y marcador del objetivo configurado.
 - **Lecturas del agua**: pH, ORP, salinidad y temperatura, con el objetivo de pH/ORP como subtítulo.
+- **Entidades interactivas**: al pulsar sobre la píldora de estado, el indicador de producción, las lecturas del agua y de la célula, la vida útil o las etiquetas de alarma, limpieza y polaridad se abre el diálogo nativo de Home Assistant para esa entidad, con su estado y su historial. Los controles (sliders, modo e interruptores) mantienen su función.
 - **Avisos y alarmas** en banners diferenciados (error en rojo, aviso en ámbar) con etiquetas para cada alarma activa: falta de flujo, falta o exceso de sal, pH, sobretemperatura, circuito abierto, cortocircuito y célula defectuosa. Si `Estado alarmas` o los sensores generales avisan sin alarma concreta, se muestra un mensaje genérico.
 - **Control directo**:
   - Producción objetivo, pH objetivo, ORP objetivo y ciclo de limpieza mediante deslizadores que solo envían el valor al soltar (`input_number.set_value`).
@@ -33,7 +34,7 @@ Tarjeta personalizada de Home Assistant para **controlar y monitorizar el clorad
 - **Diseño responsive** con *container queries*: se adapta al ancho real de la tarjeta (no al de la ventana), desde ~300 px hasta tarjetas anchas.
 - **Tema claro y oscuro** usando las variables de Home Assistant (`--primary-text-color`, `--ha-card-background`, etc.).
 - **Editor visual** con grupos plegables, selector de entidades (dominio filtrado), título/subtitulo, opciones de visibilidad y contador de entidades detectadas.
-- **Accesibilidad**: roles ARIA en interruptores, sliders y barras de progreso, y soporte de `prefers-reduced-motion`.
+- **Accesibilidad**: roles ARIA en interruptores, sliders y barras de progreso, tarjetas de lectura como botones con foco visible y activación por teclado (Enter/Espacio), y soporte de `prefers-reduced-motion`.
 
 ## Instalación
 
@@ -173,6 +174,7 @@ Cada campo vacío usa la entidad por defecto. Al elegir otra entidad se guarda e
 - **Confirmación optimista**: cada cambio se muestra de inmediato y se reconcilia cuando llega el nuevo estado. Si en 8 segundos no llega confirmación, la tarjeta vuelve al estado real.
 - **Errores**: si el servicio devuelve error, se revierte el cambio pendiente y aparece un banner rojo durante 9 segundos (descartable con la ✕).
 - **Alarmas**: las de tipo error (sobretemperatura, circuito abierto, cortocircuito, célula defectuosa) se agrupan en el banner rojo; las demás, en el banner ámbar. Un error siempre se muestra por encima del aviso.
+- **Más información**: las tarjetas de solo lectura y las etiquetas de alarma, limpieza y polaridad emiten el evento `hass-more-info`, por lo que abren el diálogo estándar de entidad de Home Assistant con su historial. Si una entidad no existe en `hass.states`, el botón correspondiente se muestra deshabilitado.
 - **Bomba apagada**: con `switch.bomba_piscina` en `off` los controles siguen activos; el ESPHome guarda los cambios y los aplica al encender la bomba.
 
 ## Desarrollo

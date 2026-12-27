@@ -50,6 +50,7 @@
   "alarm_celula_defectuosa": "Cèl·lula defectuosa",
   "action_failed": "No s'ha pogut aplicar el canvi: {error}",
   "dismiss": "Tanca",
+  "open_history": "Obrir historial",
   "no_entities": "No s'han trobat les entitats del clorador. Revisa la configuració de la targeta.",
   "editor_general": "General",
   "editor_title": "Títol",

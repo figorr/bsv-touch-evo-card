@@ -50,6 +50,7 @@
   "alarm_celula_defectuosa": "Faulty cell",
   "action_failed": "Could not apply the change: {error}",
   "dismiss": "Dismiss",
+  "open_history": "Open history",
   "no_entities": "No chlorinator entities were found. Check the card configuration.",
   "editor_general": "General",
   "editor_title": "Title",
