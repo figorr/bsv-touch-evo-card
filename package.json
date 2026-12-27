@@ -1,0 +1,49 @@
+{
+  "name": "bsv-touch-evo-card",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Modern Home Assistant card to monitor and control the BSV Evo Touch salt chlorinator (ESPHome + Modbus)",
+  "main": "dist/bsv-touch-evo-card.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/figorr/bsv-touch-evo-card.git"
+  },
+  "homepage": "https://github.com/figorr/bsv-touch-evo-card#readme",
+  "bugs": {
+    "url": "https://github.com/figorr/bsv-touch-evo-card/issues"
+  },
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "npm run clean && rollup -c",
+    "watch": "rollup -c -w",
+    "lint": "eslint \"src/**/*.js\"",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "keywords": [
+    "home-assistant",
+    "lovelace",
+    "custom-card",
+    "esphome",
+    "chlorinator",
+    "salt-water-pool",
+    "bsv",
+    "evo-touch",
+    "kc868-a6"
+  ],
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^28.0.6",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.1",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/exec": "^7.1.0",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/github": "^11.0.6",
+    "@semantic-release/npm": "^12.0.2",
+    "eslint": "^8.49.0",
+    "rimraf": "^5.0.10",
+    "rollup": "^3.29.5",
+    "semantic-release": "^24.2.9"
+  }
+}
