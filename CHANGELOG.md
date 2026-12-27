@@ -1,3 +1,10 @@
+# [1.2.0](https://github.com/figorr/bsv-touch-evo-card/compare/v1.1.0...v1.2.0) (2026-12-27)
+
+
+### Features
+
+* make standby and cell protection mutually exclusive in the card ([3214fe9](https://github.com/figorr/bsv-touch-evo-card/commit/3214fe9117a1c397cfe6f3f19c4e10711cd023a1))
+
 # [1.1.0](https://github.com/figorr/bsv-touch-evo-card/compare/v1.0.0...v1.1.0) (2026-12-27)
 
 
