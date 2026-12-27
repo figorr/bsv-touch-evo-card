@@ -25,7 +25,7 @@ Tarjeta personalizada de Home Assistant para **controlar y monitorizar el clorad
 - **Control directo**:
   - Producción objetivo, pH objetivo, ORP objetivo y ciclo de limpieza mediante deslizadores que solo envían el valor al soltar (`input_number.set_value`).
   - Modo Auto / Manual con selector segmentado (`input_select.select_option`).
-  - Standby remoto y Protección célula con interruptores tipo tarjeta (`switch.turn_on` / `switch.turn_off`).
+  - Standby remoto y Protección célula con interruptores tipo tarjeta (`switch.turn_on` / `switch.turn_off`). Son excluyentes en la tarjeta: mientras uno está activo, el otro aparece deshabilitado; el activo sigue disponible para desactivarlo. Las automatizaciones de Home Assistant pueden seguir usando ambos switches directamente.
   - Actualización optimista: el control refleja el cambio al instante y espera la confirmación de Home Assistant.
 - **Aviso de bomba apagada**: si `switch.bomba_piscina` está en `off`, recuerda que los cambios quedan en cola hasta encender la bomba, sin bloquear los controles.
 - **Ajustes en tiempo real**: los valores `min`, `max`, `step`, `unit_of_measurement` y las opciones de modo se leen de las entidades de Home Assistant; los valores predeterminados de la tarjeta son solo respaldo.

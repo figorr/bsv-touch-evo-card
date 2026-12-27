@@ -1147,14 +1147,26 @@ class BsvTouchEvoCard extends HTMLElement {
     </div>`;
   }
 
+  /** Effective switch state, including an optimistic pending change. */
+  _toggleOn(def, ids) {
+    const pending = this._pending[def.key];
+    if (pending && typeof pending.value === "boolean") return pending.value;
+    return isOn(this._state(ids[def.key]));
+  }
+
   _toggleHTML(def, ids) {
     const st = this._state(ids[def.key]);
     const available = isAvailable(st);
     const pending = this._pending[def.key];
     const hasPending = pending && typeof pending.value === "boolean";
-    const on = hasPending ? pending.value : isOn(st);
+    const on = this._toggleOn(def, ids);
+    // Standby and cell protection both stop production; the inactive one is
+    // blocked while the other is active. If both are on (e.g. set from an
+    // automation), both remain clickable so either can be turned off.
+    const other = TOGGLES.find((item) => item.key !== def.key);
+    const blockedByOther = Boolean(other && this._toggleOn(other, ids) && !on);
     const busy = this._busy === def.key;
-    const disabled = (!available && !hasPending) || busy;
+    const disabled = (!available && !hasPending) || busy || blockedByOther;
     return `<button type="button" class="toggle tone-${def.tone} ${on ? "on" : ""} ${busy ? "busy" : ""}" role="switch" aria-checked="${on}" data-action="toggle" data-key="${def.key}" ${disabled ? "disabled" : ""}>
       <span class="toggle-top">
         <span class="toggle-icon"><ha-icon icon="${def.icon}"></ha-icon></span>
