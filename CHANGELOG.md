@@ -1,3 +1,10 @@
+## [1.3.1](https://github.com/figorr/bsv-touch-evo-card/compare/v1.3.0...v1.3.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* remove card corner tint for a cleaner background ([f50c395](https://github.com/figorr/bsv-touch-evo-card/commit/f50c395246a78f68e6c567cd1d9cd63837123e68))
+
 # [1.3.0](https://github.com/figorr/bsv-touch-evo-card/compare/v1.2.0...v1.3.0) (2026-12-29)
 
 
