@@ -15,7 +15,7 @@ const LANGUAGES = [
 ];
 
 /** Config keys edited directly by ha-form (everything else is an entity override). */
-const SIMPLE_KEYS = ["language", "title", "subtitle", "show_subtitle", "show_alerts", "show_cell"];
+const SIMPLE_KEYS = ["language", "title", "subtitle", "show_subtitle", "show_controls", "show_alerts", "show_cell"];
 
 class BsvTouchEvoCardEditor extends HTMLElement {
   constructor() {
@@ -66,6 +66,7 @@ class BsvTouchEvoCardEditor extends HTMLElement {
       title: c.title || "",
       subtitle: c.subtitle || "",
       show_subtitle: c.show_subtitle !== false,
+      show_controls: c.show_controls !== false,
       show_alerts: c.show_alerts !== false,
       show_cell: c.show_cell !== false,
     };
@@ -86,6 +87,7 @@ class BsvTouchEvoCardEditor extends HTMLElement {
     const name = item?.name || "";
     if (name === "title") return t(this._lang(), "editor_title_helper");
     if (name === "subtitle") return t(this._lang(), "editor_subtitle_helper");
+    if (name === "show_controls") return t(this._lang(), "editor_show_controls_helper");
     if (name.startsWith("ent_")) {
       const key = name.slice(4);
       const entity = defaultEntity(key);
@@ -114,6 +116,7 @@ class BsvTouchEvoCardEditor extends HTMLElement {
       { name: "show_subtitle", selector: { boolean: {} } },
     ];
     const appearance = [
+      { name: "show_controls", selector: { boolean: {} } },
       { name: "show_alerts", selector: { boolean: {} } },
       { name: "show_cell", selector: { boolean: {} } },
     ];

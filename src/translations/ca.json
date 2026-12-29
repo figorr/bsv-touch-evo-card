@@ -63,6 +63,8 @@
   "editor_appearance": "Aparença",
   "editor_show_cell": "Mostrar la secció de la cèl·lula",
   "editor_show_alerts": "Mostrar avisos i alarmes",
+  "editor_show_controls": "Mostrar controls",
+  "editor_show_controls_helper": "Desactiva'l per a una vista simplificada, només amb informació i sense sliders ni interruptors.",
   "editor_group_status": "Estat",
   "editor_group_readings": "Lectures",
   "editor_group_controls": "Controls",

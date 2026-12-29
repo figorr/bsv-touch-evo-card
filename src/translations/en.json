@@ -63,6 +63,8 @@
   "editor_appearance": "Appearance",
   "editor_show_cell": "Show cell section",
   "editor_show_alerts": "Show warnings and alarms",
+  "editor_show_controls": "Show controls",
+  "editor_show_controls_helper": "Turn off for a simplified read-only view with no sliders or switches.",
   "editor_group_status": "Status",
   "editor_group_readings": "Readings",
   "editor_group_controls": "Controls",

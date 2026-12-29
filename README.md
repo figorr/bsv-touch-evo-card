@@ -15,6 +15,10 @@ Tarjeta personalizada de Home Assistant para **controlar y monitorizar el clorad
 | --- | --- | --- |
 | ![Alarmas](docs/preview-alarm.png) | ![Alarmas en tema oscuro](docs/preview-alarm-dark.png) | ![Editor](docs/preview-editor.png) |
 
+Vista simplificada (`show_controls: false`), solo información y avisos:
+
+![Vista simplificada](docs/preview-simple.png)
+
 ## Características
 
 - **Cabecera** con título, subtítulo traducido y estado del clorador en una píldora de color: Produciendo, Autolimpieza, Protección, Standby, En reposo, Apagado o Sin datos.
@@ -27,6 +31,7 @@ Tarjeta personalizada de Home Assistant para **controlar y monitorizar el clorad
   - Modo Auto / Manual con selector segmentado (`input_select.select_option`).
   - Standby remoto y Protección célula con interruptores tipo tarjeta (`switch.turn_on` / `switch.turn_off`). Son excluyentes en la tarjeta: mientras uno está activo, el otro aparece deshabilitado; el activo sigue disponible para desactivarlo. Las automatizaciones de Home Assistant pueden seguir usando ambos switches directamente.
   - Actualización optimista: el control refleja el cambio al instante y espera la confirmación de Home Assistant.
+- **Vista simplificada**: con `show_controls: false` (o desmarcando «Mostrar controles» en el editor) se oculta todo el panel de control y la tarjeta queda solo de información: estado, producción, lecturas del agua, avisos/alarmas y, si se quiere, la sección de la célula (`show_cell`). Ideal para un dashboard de solo lectura combinado con otra vista que sí tenga controles.
 - **Aviso de bomba apagada**: si `switch.bomba_piscina` está en `off`, recuerda que los cambios quedan en cola hasta encender la bomba, sin bloquear los controles.
 - **Ajustes en tiempo real**: los valores `min`, `max`, `step`, `unit_of_measurement` y las opciones de modo se leen de las entidades de Home Assistant; los valores predeterminados de la tarjeta son solo respaldo.
 - **Tolerancia a errores**: si una llamada a servicio falla, el estado pendiente se revierte y se muestra un aviso temporal con el error.
@@ -69,6 +74,7 @@ type: custom:bsv-touch-evo-card
 title: BSV Touch Evo
 subtitle: Clorador salino
 show_subtitle: true
+show_controls: true
 show_alerts: true
 show_cell: true
 # language: auto   # auto | es | en | ca
@@ -86,6 +92,7 @@ entities:
 | `title` | `string` | `BSV Touch Evo` | Título de la cabecera. |
 | `subtitle` | `string` | traducido (`Clorador salino`) | Subtítulo de la cabecera. |
 | `show_subtitle` | `boolean` | `true` | Muestra u oculta el subtítulo. |
+| `show_controls` | `boolean` | `true` | Muestra u oculta todo el panel de control (modo, sliders e interruptores). Con `false` la tarjeta queda como vista simplificada de solo información. |
 | `show_alerts` | `boolean` | `true` | Muestra u oculta los banners de avisos y alarmas. |
 | `show_cell` | `boolean` | `true` | Muestra u oculta la sección de la célula electrolítica. |
 | `entities` | `object` | `{}` | Sobrescribe cualquier entidad por su clave (ver tablas siguientes). |
@@ -161,7 +168,7 @@ El editor va incluido en el mismo `dist/bsv-touch-evo-card.js`; no hay un ficher
 - Se abre con el **lápiz de editar tarjeta** o al añadir la tarjeta desde **Añadir tarjeta → BSV Touch Evo Card** (el selector de tarjetas abre directamente la configuración visual).
 - Si la edición se abre en modo YAML (por ejemplo, al crear una tarjeta manual con `type: custom:bsv-touch-evo-card`), activa el **editor visual** con el conmutador de la cabecera del diálogo o desde el menú **⋮ → Editar en el editor visual**.
 - **General**: idioma, título, subtítulo y visibilidad del subtítulo.
-- **Apariencia**: mostrar avisos/alarmas y sección de la célula.
+- **Apariencia**: mostrar controles (desmárcalo para la vista simplificada), avisos/alarmas y sección de la célula.
 - **Estado**, **Lecturas**, **Controles** y **Avisos y alarmas**: un selector por cada una de las 33 entidades, filtrado por dominio (`sensor`, `binary_sensor`, `switch`, `input_number` o `input_select`) y con la entidad por defecto de ESPHome como texto de ayuda.
 - **Contador de entidades detectadas** con la configuración actual (por ejemplo, «33 de 33 entidades detectadas»).
 

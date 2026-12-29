@@ -15,6 +15,7 @@ Tarjeta de Home Assistant para **monitorizar y controlar el clorador salino BSV 
 - Control de producción objetivo, pH objetivo, ORP objetivo, ciclo de limpieza, modo Auto/Manual, standby remoto y protección de célula (excluyentes en la tarjeta).
 - Sección de célula electrolítica: corriente, voltaje, horas de uso, ciclos, vida útil restante, autolimpieza y polaridad.
 - Aviso cuando la bomba de la piscina está apagada (los cambios quedan en cola).
+- Vista simplificada con `show_controls: false`: oculta el panel de control y deja solo información, avisos y (opcionalmente) la célula.
 - Editor visual, entidades configurables y traducciones en español, inglés y catalán.
 - Tema claro/oscuro y diseño adaptable al ancho de la tarjeta.
 

@@ -714,6 +714,11 @@ class BsvTouchEvoCard extends HTMLElement {
   }
 
   getCardSize() {
+    const controls = this._config.show_controls !== false;
+    const cell = this._config.show_cell !== false;
+    if (!controls && !cell) return 5;
+    if (!controls) return 8;
+    if (!cell) return 10;
     return 14;
   }
 
@@ -918,6 +923,7 @@ class BsvTouchEvoCard extends HTMLElement {
       </div>`;
     }
 
+    const showControls = this._config.show_controls !== false;
     const showAlerts = this._config.show_alerts !== false;
     const showCell = this._config.show_cell !== false;
     const summary = this._alarmSummary(ids);
@@ -927,7 +933,7 @@ class BsvTouchEvoCard extends HTMLElement {
       ${this._errorHTML()}
       ${showAlerts ? this._alertsHTML(summary, ids) : ""}
       ${this._heroHTML(ids)}
-      ${this._controlsHTML(ids)}
+      ${showControls ? this._controlsHTML(ids) : ""}
       ${showCell ? this._cellHTML(ids) : ""}
     </div>`;
   }

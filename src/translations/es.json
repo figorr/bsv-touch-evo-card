@@ -63,6 +63,8 @@
   "editor_appearance": "Apariencia",
   "editor_show_cell": "Mostrar sección de la célula",
   "editor_show_alerts": "Mostrar avisos y alarmas",
+  "editor_show_controls": "Mostrar controles",
+  "editor_show_controls_helper": "Desactívalo para una vista simplificada, solo con información y sin sliders ni interruptores.",
   "editor_group_status": "Estado",
   "editor_group_readings": "Lecturas",
   "editor_group_controls": "Controles",
