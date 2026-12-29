@@ -1,3 +1,10 @@
+# [1.3.0](https://github.com/figorr/bsv-touch-evo-card/compare/v1.2.0...v1.3.0) (2026-12-29)
+
+
+### Features
+
+* add simplified read-only view with show_controls option ([c52a8b6](https://github.com/figorr/bsv-touch-evo-card/commit/c52a8b68b7247a44258b00e53bfd1a186ad5a486))
+
 # [1.2.0](https://github.com/figorr/bsv-touch-evo-card/compare/v1.1.0...v1.2.0) (2026-12-27)
 
 
