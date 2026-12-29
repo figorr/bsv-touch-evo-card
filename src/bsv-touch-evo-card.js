@@ -101,18 +101,6 @@ const STYLE = `
     font-size: 14px;
     line-height: 1.3;
   }
-  .card::before {
-    content: "";
-    position: absolute;
-    top: -130px;
-    right: -90px;
-    width: 280px;
-    height: 240px;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--bsv-cyan) 22%, transparent), transparent);
-    pointer-events: none;
-  }
-  .card > * { position: relative; }
 
   /* Header ---------------------------------------------------------------- */
   .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
