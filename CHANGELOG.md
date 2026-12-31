@@ -1,3 +1,10 @@
+## [1.3.2](https://github.com/figorr/bsv-touch-evo-card/compare/v1.3.1...v1.3.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* make header status pill informational only ([fdd3d20](https://github.com/figorr/bsv-touch-evo-card/commit/fdd3d20f225b36a51efa0169882c92215ffab490))
+
 ## [1.3.1](https://github.com/figorr/bsv-touch-evo-card/compare/v1.3.0...v1.3.1) (2026-12-29)
 
 
