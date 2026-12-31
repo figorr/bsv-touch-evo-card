@@ -79,7 +79,7 @@ const STYLE = `
   .entity-link:active:not(:disabled) { transform: scale(.98); }
   .entity-link:focus-visible { outline: 2px solid color-mix(in srgb, var(--bsv-accent) 70%, transparent); outline-offset: 2px; }
   .entity-link:disabled { cursor: default; }
-  .metric:disabled, .cell-tile:disabled, .life:disabled, .gauge-wrap:disabled, .status:disabled { opacity: 1; }
+  .metric:disabled, .cell-tile:disabled, .life:disabled, .gauge-wrap:disabled { opacity: 1; }
   .tone-green { --tone: var(--bsv-green); }
   .tone-cyan { --tone: var(--bsv-cyan); }
   .tone-blue { --tone: var(--bsv-blue); }
@@ -158,10 +158,6 @@ const STYLE = `
     color: color-mix(in oklab, var(--tone) 74%, var(--bsv-text));
     background: color-mix(in srgb, var(--tone) 13%, transparent);
     border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
-  }
-  .status.entity-link:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--tone) 20%, transparent);
-    border-color: color-mix(in srgb, var(--tone) 38%, transparent);
   }
   .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tone); flex: none; }
   .status.producing .status-dot,
@@ -957,9 +953,9 @@ class BsvTouchEvoCard extends HTMLElement {
           ${subtitle ? `<div class="subtitle">${esc(subtitle)}</div>` : ""}
         </div>
       </div>
-      <button type="button" class="status tone-${status.tone} ${status.status} entity-link" ${this._moreInfoAttrs(ids.estado)}>
+      <div class="status tone-${status.tone} ${status.status}">
         <span class="status-dot"></span><span>${esc(this._l(status.labelKey))}</span>
-      </button>
+      </div>
     </header>`;
   }
 

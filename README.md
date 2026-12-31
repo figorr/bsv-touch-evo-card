@@ -24,7 +24,7 @@ Vista simplificada (`show_controls: false`), solo información y avisos:
 - **Cabecera** con título, subtítulo traducido y estado del clorador en una píldora de color: Produciendo, Autolimpieza, Protección, Standby, En reposo, Apagado o Sin datos.
 - **Producción actual** con indicador circular animado y marcador del objetivo configurado.
 - **Lecturas del agua**: pH, ORP, salinidad y temperatura, con el objetivo de pH/ORP como subtítulo.
-- **Entidades interactivas**: al pulsar sobre la píldora de estado, el indicador de producción, las lecturas del agua y de la célula, la vida útil o las etiquetas de alarma, limpieza y polaridad se abre el diálogo nativo de Home Assistant para esa entidad, con su estado y su historial. Los controles (sliders, modo e interruptores) mantienen su función.
+- **Entidades interactivas**: al pulsar sobre el indicador de producción, las lecturas del agua y de la célula, la vida útil o las etiquetas de alarma, limpieza y polaridad se abre el diálogo nativo de Home Assistant para esa entidad, con su estado y su historial. La píldora de estado de la cabecera es solo informativa. Los controles (sliders, modo e interruptores) mantienen su función.
 - **Avisos y alarmas** en banners diferenciados (error en rojo, aviso en ámbar) con etiquetas para cada alarma activa: falta de flujo, falta o exceso de sal, pH, sobretemperatura, circuito abierto, cortocircuito y célula defectuosa. Si `Estado alarmas` o los sensores generales avisan sin alarma concreta, se muestra un mensaje genérico.
 - **Control directo**:
   - Producción objetivo, pH objetivo, ORP objetivo y ciclo de limpieza mediante deslizadores que solo envían el valor al soltar (`input_number.set_value`).
